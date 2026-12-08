@@ -8,16 +8,16 @@ import SearchBar from "../../components/SearchBar/SearchBar";
 
 import "./Home.css";
 
-import UK from "../../assets/img/United_Kingdom.png";
-import France from "../../assets/img/France.png";
-import USA from "../../assets/img/United_States.png";
-import Germany from "../../assets/img/Germany.png";
-import Italy from "../../assets/img/Italy.png";
-import Japan from "../../assets/img/Japan.png";
-import USSR from "../../assets/img/Soviet_Union.png";
-import China from "../../assets/img/China.png";
-import India from "../../assets/img/British_Raj.png";
-import Spain from "../../assets/img/Spain.png";
+import UK from "../../assets/img/United_Kingdom.webp";
+import France from "../../assets/img/France.webp";
+import USA from "../../assets/img/United_States.webp";
+import Germany from "../../assets/img/Germany.webp";
+import Italy from "../../assets/img/Italy.webp";
+import Japan from "../../assets/img/Japan.webp";
+import USSR from "../../assets/img/Soviet_Union.webp";
+import China from "../../assets/img/China.webp";
+import India from "../../assets/img/British_Raj.webp";
+import Spain from "../../assets/img/Spain.webp";
 
 export default function Home() {
   return (

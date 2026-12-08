@@ -12,6 +12,7 @@ section[class*="section-"] {
 }
 
 .topic-theme {
+  color: black;
   gap: 20px;
 
   background-image: none;
@@ -21,10 +22,6 @@ section[class*="section-"] {
 .topic-theme h1,
 .topic-theme h2 {
   text-align: center;
-}
-
-.topic-theme {
-  color: black;
 }
 
 .topic-txt {
@@ -41,6 +38,8 @@ section[class*="section-"] {
 
   max-height: 200px;
   min-height: 50px;
+
+  max-width: 200px;
 }
 
 /* RESPONSIVE */
@@ -49,7 +48,15 @@ section[class*="section-"] {
     padding: 20px 100px;
   }
 
+  .topic-theme {
+    padding: 20px 20%;
+  }
+
   .topic-section {
     gap: 20px;
+  }
+
+  .topic-img {
+    max-width: none;
   }
 }

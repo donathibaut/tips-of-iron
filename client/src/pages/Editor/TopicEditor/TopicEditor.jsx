@@ -44,8 +44,8 @@ export default function TopicEditor() {
   // UPDATE: selected TOPIC
   let { topic, loading: topicLoading } = useTopic(title);
   console.log(topic);
-  const topicID = topic.id_topic;
-  let topicSections = topic.sections;
+  const topicID = topic?.id_topic;
+  let topicSections = topic?.sections;
   if (!title) {
     topic = null;
     topicSections = null;
@@ -65,137 +65,146 @@ export default function TopicEditor() {
     }
   }, [title]);
 
-  return topicLoading ? (
-    <li className="loading">Loading...</li>
-  ) : (
+  return (
     <>
       <Helmet>
         <title>Topic Editor</title>
         <meta name="description" content="Tips of Iron topic edition page" />
       </Helmet>
       <main className="topic-theme">
-        <section className="topic-section">
-          {title ? <h1>Update Topic</h1> : <h1>Create a new Topic</h1>}
+        {topicLoading ? (
+          <p className="loading">Loading...</p>
+        ) : (
+          <section className="topic-section">
+            {title ? <h1>Update Topic</h1> : <h1>Create a new Topic</h1>}
 
-          <ErrorMessage error={error}></ErrorMessage>
+            <ErrorMessage error={error}></ErrorMessage>
 
-          <form
-            className="editor-form"
-            onSubmit={(event) => {
-              if (!title) {
-                topicCreateHandler(event, sections, userID, setError);
-              } else {
-                topicUpdateHandler(event, sections, userID, topicID, setError);
-              }
-            }}
-          >
-            <fieldset className="topic-fieldset">
-              <label htmlFor="title">Title:</label>
-              <input
-                key={topic?.title ?? "new-title"}
-                type="text"
-                id="title"
-                name="title"
-                maxLength="100"
-                required
-                autoComplete="off"
-                defaultValue={topic && topic.title ? topic.title : ""}
-                onChange={(e) => {
-                  setUserInput(e.target.value);
-                }}
-              />
-
-              <label htmlFor="description">Global Description:</label>
-              <textarea
-                key={topic?.description ?? "new-description"}
-                id="description"
-                name="description"
-                rows="3"
-                autoComplete="off"
-                defaultValue={
-                  topic && topic.description ? topic.description : ""
+            <form
+              className="editor-form"
+              onSubmit={(event) => {
+                if (!title) {
+                  topicCreateHandler(event, sections, userID, setError);
+                } else {
+                  topicUpdateHandler(
+                    event,
+                    sections,
+                    userID,
+                    topicID,
+                    setError,
+                  );
                 }
-                onChange={(e) => {
-                  setUserInput(e.target.value);
-                }}
-                required
-              ></textarea>
-
-              <div className="category-container">
-                <label htmlFor="category">Category:</label>
-
-                <select
-                  name="category"
-                  id="category"
-                  required
-                  autoComplete="off"
-                  defaultValue={
-                    topic && topic.id_category
-                      ? findCategory(topic.id_category, categories)
-                      : ""
-                  }
-                >
-                  <option value="">--Choose a category--</option>
-
-                  {/* Dynamic options */}
-                  <SelectCategories
-                    array={categories}
-                    loading={categoriesLoading}
-                  ></SelectCategories>
-                </select>
-              </div>
-            </fieldset>
-
-            {/* SECTIONS Fieldsets mapped for sectionAddHandler function */}
-            {sections.map((object, index) => {
-              return (
-                <FieldsetSection
-                  key={object.fieldID}
-                  index={index}
-                  section={object}
-                  remove={(event) =>
-                    removeSection(
-                      event,
-                      sections,
-                      setSections,
-                      setError,
-                      object.fieldID,
-                    )
-                  }
-                  onChange={(inputName, inputValue) =>
-                    sectionOnChangeHandler(
-                      sections,
-                      setSections,
-                      object.fieldID,
-                      inputName,
-                      inputValue,
-                    )
-                  }
-                ></FieldsetSection>
-              );
-            })}
-
-            {/* Create object mapped in FieldSection function */}
-            <button
-              aria-label="Add a section"
-              className="btn add-btn"
-              onClick={(event) => {
-                sectionAddHandler(event, setSections, setError);
               }}
             >
-              <i className="bi bi-plus-circle add-icon"></i>
-            </button>
+              <fieldset className="topic-fieldset">
+                <label htmlFor="title">Title:</label>
+                <input
+                  key={topic?.title ?? "new-title"}
+                  type="text"
+                  id="title"
+                  name="title"
+                  maxLength="100"
+                  required
+                  autoComplete="off"
+                  defaultValue={topic && topic.title ? topic.title : ""}
+                  onChange={(e) => {
+                    setUserInput(e.target.value);
+                  }}
+                />
 
-            <div className="btn-group">
-              <Link className="form-btn cancel-btn" to="/">
-                Cancel
-              </Link>
-              <button className="form-btn validate-btn" type="submit">
-                Submit
+                <label htmlFor="description">Global Description:</label>
+                <textarea
+                  key={topic?.description ?? "new-description"}
+                  id="description"
+                  name="description"
+                  rows="3"
+                  autoComplete="off"
+                  defaultValue={
+                    topic && topic.description ? topic.description : ""
+                  }
+                  onChange={(e) => {
+                    setUserInput(e.target.value);
+                  }}
+                  required
+                ></textarea>
+
+                <div className="category-container">
+                  <label htmlFor="category">Category:</label>
+
+                  <select
+                    name="category"
+                    id="category"
+                    required
+                    autoComplete="off"
+                    defaultValue={
+                      topic && topic.id_category
+                        ? findCategory(topic.id_category, categories)
+                        : ""
+                    }
+                  >
+                    <option value="">--Choose a category--</option>
+
+                    {/* Dynamic options */}
+                    <SelectCategories
+                      array={categories}
+                      loading={categoriesLoading}
+                    ></SelectCategories>
+                  </select>
+                </div>
+              </fieldset>
+
+              {/* SECTIONS Fieldsets mapped for sectionAddHandler function */}
+              {sections.map((object, index) => {
+                return (
+                  <FieldsetSection
+                    key={object.fieldID}
+                    index={index}
+                    section={object}
+                    remove={(event) =>
+                      removeSection(
+                        event,
+                        sections,
+                        setSections,
+                        setError,
+                        object.fieldID,
+                      )
+                    }
+                    onChange={(inputName, inputValue) =>
+                      sectionOnChangeHandler(
+                        sections,
+                        setSections,
+                        object.fieldID,
+                        inputName,
+                        inputValue,
+                      )
+                    }
+                  ></FieldsetSection>
+                );
+              })}
+
+              {/* Create object mapped in FieldSection function */}
+              <button
+                aria-label="Add a section"
+                className="btn add-btn"
+                type="button"
+                onClick={(event) => {
+                  sectionAddHandler(event, setSections, setError);
+                }}
+              >
+                <i className="bi bi-plus-circle add-icon"></i>
               </button>
-            </div>
-          </form>
-        </section>
+
+              <div className="btn-group">
+                <Link className="form-btn cancel-btn" to="/">
+                  Cancel
+                </Link>
+                <button className="form-btn validate-btn" type="submit">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </section>
+        )}
       </main>
     </>
   );

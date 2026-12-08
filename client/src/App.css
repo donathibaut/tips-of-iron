@@ -102,7 +102,6 @@ main {
   min-height: 100vh;
   max-height: 100%;
   padding: 20px 10px;
-  background-image: url(./assets/img/blueprint.png);
 }
 
 section,
@@ -216,9 +215,17 @@ ul {
 }
 
 /* RESPONSIVE */
+@media all and (max-width: 1439px) {
+  main {
+    background-image: url(./assets/img/blueprint-mobile.webp);
+  }
+}
+
 @media all and (min-width: 1440px) {
   main {
     padding: 20px 150px;
+
+    background-image: url(./assets/img/blueprint.webp);
   }
 
   h1 {
