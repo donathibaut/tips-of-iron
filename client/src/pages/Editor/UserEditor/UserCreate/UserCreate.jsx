@@ -34,6 +34,7 @@ export default function UserCreate() {
             }}
           >
             <fieldset>
+              <legend className="hidden">Username Field</legend>
               <label htmlFor="username">Username:</label>
               <input
                 type="text"
@@ -46,6 +47,7 @@ export default function UserCreate() {
             </fieldset>
 
             <fieldset>
+              <legend className="hidden">Email Field</legend>
               <label htmlFor="email">Email:</label>
               <input
                 type="email"
@@ -58,6 +60,7 @@ export default function UserCreate() {
             </fieldset>
 
             <fieldset>
+              <legend className="hidden">Password Field</legend>
               <label htmlFor="password">
                 Password:
                 <br />
@@ -79,6 +82,7 @@ export default function UserCreate() {
             </fieldset>
 
             <fieldset>
+              <legend className="hidden">Password Confirmation Field</legend>
               <label htmlFor="confirmPassword">Confirm Password:</label>
               <input
                 type="password"
@@ -90,6 +94,7 @@ export default function UserCreate() {
             </fieldset>
 
             <fieldset className="cgu-fieldset">
+              <legend className="hidden">Terms and Conditions of Use</legend>
               <input type="checkbox" name="cgu" id="cgu" required />
               <label htmlFor="cgu">
                 When you create an account, your email address will be used
@@ -98,8 +103,12 @@ export default function UserCreate() {
               </label>
             </fieldset>
 
-            <Link className="personal-data-link" to="/personal-data">
-              Click here to see the use of Personal Data
+            <Link
+              className="personal-data-link"
+              to="/personal-data"
+              target="_blank"
+            >
+              Use of Personal Data
             </Link>
 
             <div className="btn-group">

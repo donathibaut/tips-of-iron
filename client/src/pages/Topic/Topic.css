@@ -2,7 +2,6 @@ section[class*="section-"] {
   border-radius: 0;
   border-top: 1px solid black;
   border-bottom: 1px solid black;
-  padding: 20px 5px;
 }
 
 /* CLASS */
@@ -43,17 +42,27 @@ section[class*="section-"] {
 }
 
 /* RESPONSIVE */
-@media all and (min-width: 1440px) {
+@media all and (max-width: 767px) {
   section[class*="section-"] {
-    padding: 20px 100px;
+    padding: 20px 5px;
+  }
+}
+
+@media all and (min-width: 768px) {
+  .topic-theme {
+    padding: 20px 15%;
+  }
+}
+
+@media all and (min-width: 1440px) {
+  .topic-section {
+    padding: 20px 50px;
+
+    gap: 20px;
   }
 
   .topic-theme {
-    padding: 20px 20%;
-  }
-
-  .topic-section {
-    gap: 20px;
+    padding: 20px 450px;
   }
 
   .topic-img {

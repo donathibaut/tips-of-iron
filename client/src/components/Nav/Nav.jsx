@@ -61,6 +61,7 @@ export default function Nav({ decodedToken }) {
                     type="button"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
+                    aria-label="Session button"
                   >
                     <i className="bi bi-person-circle"></i>
                   </button>

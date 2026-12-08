@@ -42,7 +42,7 @@ export default function Home() {
         <div className="section country-section suggestion-section">
           <button
             aria-label="Scroll left"
-            className="arrow-btn btn"
+            className="arrow-btn arrow-left btn"
             onClick={(event) => scrollList(".country-suggestions", -1)}
           >
             <i className="bi bi-arrow-left-square"></i>
@@ -55,13 +55,13 @@ export default function Home() {
                 to="/results?search=United%20Kingdom"
               >
                 <img className="flag" src={UK} alt="United Kingdom flag" />
-                <p>United Kingdom</p>
+                United Kingdom
               </Link>
             </li>
             <li className="suggestion">
               <Link className="suggestion__link" to="/results?search=France">
                 <img className="flag" src={France} alt="French flag" />
-                <p>France</p>
+                France
               </Link>
             </li>
             <li className="suggestion">
@@ -70,25 +70,25 @@ export default function Home() {
                 to="/results?search=United%20States"
               >
                 <img className="flag" src={USA} alt="USA flag" />
-                <p>United States</p>
+                United States
               </Link>
             </li>
             <li className="suggestion">
               <Link className="suggestion__link" to="/results?search=Germany">
                 <img className="flag" src={Germany} alt="German Reich flag" />
-                <p>German Reich</p>
+                German Reich
               </Link>
             </li>
             <li className="suggestion">
               <Link className="suggestion__link" to="/results?search=Italy">
                 <img className="flag" src={Italy} alt="Italian flag" />
-                <p>Italy</p>
+                Italy
               </Link>
             </li>
             <li className="suggestion">
               <Link className="suggestion__link" to="/results?search=Japan">
                 <img className="flag" src={Japan} alt="Japanese flag" />
-                <p>Japan</p>
+                Japan
               </Link>
             </li>
             <li className="suggestion">
@@ -97,25 +97,25 @@ export default function Home() {
                 to="/results?search=Soviet%20Union"
               >
                 <img className="flag" src={USSR} alt="Soviet flag" />
-                <p>Soviet Union</p>
+                Soviet Union
               </Link>
             </li>
             <li className="suggestion">
               <Link className="suggestion__link" to="/results?search=China">
                 <img className="flag" src={China} alt="Chinese Republic flag" />
-                <p>China</p>
+                China
               </Link>
             </li>
             <li className="suggestion">
               <Link className="suggestion__link" to="/results?search=India">
                 <img className="flag" src={India} alt="British Raj flag" />
-                <p>British Raj</p>
+                British Raj
               </Link>
             </li>
             <li className="suggestion">
               <Link className="suggestion__link" to="/results?search=Spain">
                 <img className="flag" src={Spain} alt="Spanish Republic flag" />
-                <p>Spain</p>
+                Spain
               </Link>
             </li>
           </ul>

@@ -97,6 +97,7 @@ export default function TopicEditor() {
               }}
             >
               <fieldset className="topic-fieldset">
+                <legend className="hidden">Topic Field</legend>
                 <label htmlFor="title">Title:</label>
                 <input
                   key={topic?.title ?? "new-title"}

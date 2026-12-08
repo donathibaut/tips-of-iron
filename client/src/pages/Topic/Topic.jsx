@@ -40,7 +40,7 @@ export default function Topic() {
                 <img
                   className="topic-img"
                   src={section.image_path}
-                  alt="section illustration"
+                  alt={`Illustration: ${section.title}`}
                 />
               )}
 

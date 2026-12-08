@@ -182,10 +182,15 @@ ul {
   border: #ffffff 2px solid;
 }
 
+.hidden {
+  display: none;
+}
+
 .label-span {
   font-family: sans-serif;
   font-style: italic;
-  font-size: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
 }
 
 .message-banner {
@@ -202,6 +207,7 @@ ul {
 .modal-txt {
   margin-bottom: 15px;
   text-align: center;
+  font-weight: normal;
 }
 
 .search-section {
@@ -223,7 +229,7 @@ ul {
 
 @media all and (min-width: 1440px) {
   main {
-    padding: 20px 150px;
+    padding: 20px 300px;
 
     background-image: url(./assets/img/blueprint.webp);
   }

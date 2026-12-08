@@ -95,9 +95,13 @@ export default function UserUpdate() {
             }}
           >
             {/* Accessibility Input (hidden) */}
+            <label className="hidden" htmlFor="user">
+              Username:
+            </label>
             <input
               type="text"
               name="username"
+              id="user"
               autoComplete="username"
               value={user && user.username ? user.username : ""}
               readOnly

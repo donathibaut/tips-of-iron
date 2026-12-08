@@ -56,9 +56,9 @@ export default function Profile() {
               <div className="modal-dialog">
                 <div className="modal-content">
                   <div className="modal-body">
-                    <p className="modal-txt fs-5" id="modal-txt">
+                    <h2 className="modal-txt fs-5 h2-txt" id="modal-txt">
                       Confirm deletion
-                    </p>
+                    </h2>
 
                     <ErrorMessage error={error}></ErrorMessage>
 
@@ -74,6 +74,7 @@ export default function Profile() {
                       }}
                     >
                       <fieldset>
+                        <legend>Password is required</legend>
                         <label htmlFor="password">Password:</label>
                         <input
                           type="password"
