@@ -20,6 +20,7 @@ export default function FieldsetSection({
 }) {
   return (
     <fieldset className="section-fieldset">
+      <legend className="hidden">Section Field {index}</legend>
       <label htmlFor={`section-title-${index}`}>Section title:</label>
       <input
         type="text"

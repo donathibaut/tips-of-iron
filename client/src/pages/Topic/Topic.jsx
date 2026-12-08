@@ -26,7 +26,7 @@ export default function Topic() {
           <SuccessMessage></SuccessMessage>
 
           <h1>{topic.title}</h1>
-          <p>{topic.description}</p>
+          <p className="topic-txt">{topic.description}</p>
         </section>
         {topic.sections &&
           topic.sections.map((section) => (
@@ -40,7 +40,7 @@ export default function Topic() {
                 <img
                   className="topic-img"
                   src={section.image_path}
-                  alt="section illustration"
+                  alt={`Illustration: ${section.title}`}
                 />
               )}
 

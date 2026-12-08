@@ -120,9 +120,9 @@ export function ListMyTopics({ array, loading }) {
         <div className="modal-dialog">
           <div className="modal-content">
             <div className="modal-body">
-              <p className="modal-txt fs-5" id="modal-txt">
+              <h2 className="modal-txt fs-5 h2-txt" id="modal-txt">
                 Confirm deletion
-              </p>
+              </h2>
 
               <div className="btn-group">
                 <button

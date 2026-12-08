@@ -44,7 +44,8 @@ export default function LegalNotice() {
         <section>
           <h2>Hosting:</h2>
           <p>
-            The website is hosted by AWS, whose registered office is located at:
+            This website is hosted by Amazon Web Services, whose registered
+            office is located at:
           </p>
           <address>
             <a

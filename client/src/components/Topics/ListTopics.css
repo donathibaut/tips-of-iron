@@ -12,6 +12,11 @@
   border-bottom: 1px #ffffff solid;
 }
 
+.myTopics-tr td {
+  text-align: end;
+  width: 100px;
+}
+
 .no-topic-row {
   border-bottom: 1px #ffffff solid;
 }

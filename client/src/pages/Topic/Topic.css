@@ -2,7 +2,6 @@ section[class*="section-"] {
   border-radius: 0;
   border-top: 1px solid black;
   border-bottom: 1px solid black;
-  padding: 20px 5px;
 }
 
 /* CLASS */
@@ -12,6 +11,7 @@ section[class*="section-"] {
 }
 
 .topic-theme {
+  color: black;
   gap: 20px;
 
   background-image: none;
@@ -21,10 +21,6 @@ section[class*="section-"] {
 .topic-theme h1,
 .topic-theme h2 {
   text-align: center;
-}
-
-.topic-theme {
-  color: black;
 }
 
 .topic-txt {
@@ -41,15 +37,35 @@ section[class*="section-"] {
 
   max-height: 200px;
   min-height: 50px;
+
+  max-width: 200px;
 }
 
 /* RESPONSIVE */
-@media all and (min-width: 1440px) {
+@media all and (max-width: 767px) {
   section[class*="section-"] {
-    padding: 20px 100px;
+    padding: 20px 5px;
+  }
+}
+
+@media all and (min-width: 768px) {
+  .topic-theme {
+    padding: 20px 15%;
+  }
+}
+
+@media all and (min-width: 1440px) {
+  .topic-section {
+    padding: 20px 50px;
+
+    gap: 20px;
   }
 
-  .topic-section {
-    gap: 20px;
+  .topic-theme {
+    padding: 20px 450px;
+  }
+
+  .topic-img {
+    max-width: none;
   }
 }
