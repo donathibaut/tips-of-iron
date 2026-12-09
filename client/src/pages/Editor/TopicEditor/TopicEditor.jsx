@@ -138,7 +138,7 @@ export default function TopicEditor() {
                     required
                     autoComplete="off"
                     defaultValue={
-                      topic && topic.id_category
+                      topic?.id_category
                         ? findCategory(topic.id_category, categories)
                         : ""
                     }

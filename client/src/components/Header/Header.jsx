@@ -22,7 +22,7 @@ export default function Header() {
       </Link>
       <Nav decodedToken={decodedToken} />
 
-      <div className="hidden hidden-container">
+      <div className="hidden-container">
         {/* Hidden Menu */}
         <div className="collapse hidden__menu" id="menuToggleExternalContent">
           <ul className="menu__first collapse__ul">

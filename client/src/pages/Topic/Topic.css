@@ -42,22 +42,28 @@ section[class*="section-"] {
 }
 
 /* RESPONSIVE */
-@media all and (max-width: 767px) {
-  section[class*="section-"] {
-    padding: 20px 5px;
-  }
-}
-
 @media all and (min-width: 768px) {
   .topic-theme {
     padding: 20px 15%;
   }
 }
 
-@media all and (min-width: 1440px) {
-  .topic-section {
-    padding: 20px 50px;
+@media all and (max-width: 1440px) {
+  section[class*="section-"] {
+    padding: 20px 5px;
+  }
+}
 
+@media all and (min-width: 1440px) {
+  section[class*="section-"] {
+    padding: 20px 50px;
+  }
+
+  .intro-section {
+    padding: 20px 50px 0;
+  }
+
+  .topic-section {
     gap: 20px;
   }
 

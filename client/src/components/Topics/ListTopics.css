@@ -8,13 +8,30 @@
   border-top: 1px #ffffff solid;
 }
 
-.myTopics-tr {
-  border-bottom: 1px #ffffff solid;
+.myTopics-th {
+  grid-column: 1 / span 3;
 }
 
-.myTopics-tr td {
-  text-align: end;
-  width: 100px;
+.myTopics-th .topic-btn {
+  width: 100%;
+}
+
+.myTopics-tr {
+  border-bottom: 1px #ffffff solid;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+
+  align-items: stretch;
+}
+
+.myTopics-tr .option-btn {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .no-topic-row {
@@ -33,4 +50,8 @@
 .table-delete:hover,
 .table-delete:focus {
   background-color: rgba(109, 46, 46, 0.8);
+}
+
+.topic-btn {
+  text-align: start;
 }
