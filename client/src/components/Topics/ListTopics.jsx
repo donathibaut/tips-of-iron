@@ -75,26 +75,26 @@ export function ListMyTopics({ array, loading }) {
           {array.map((topic) => {
             return (
               <tr key={topic.id_topic} className="myTopics-tr">
-                <th scope="row">
+                <th scope="row" className="myTopics-th">
                   <Link
-                    className="table-btn btn"
+                    className="table-btn btn topic-btn"
                     to={`/topic/${encodeURIComponent(topic.title)}`}
                   >
                     {topic.title}
                   </Link>
                 </th>
-                <td>
+                <td className="myTopics-td">
                   <Link
                     to={`/topic-editor/${encodeURIComponent(topic.title)}`}
-                    className="table-btn btn"
+                    className="table-btn btn option-btn"
                   >
                     Update
                   </Link>
                 </td>
-                <td>
+                <td className="myTopics-td">
                   <button
                     type="button"
-                    className="btn table-delete"
+                    className="btn table-delete option-btn"
                     data-bs-toggle="modal"
                     data-bs-target="#delete-modal"
                     onClick={() => {
