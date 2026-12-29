@@ -1,3 +1,8 @@
+div[id*="lightbox-dialog-"] {
+  max-width: fit-content;
+  margin: 0 auto;
+}
+
 section[class*="section-"] {
   border-radius: 0;
   border-top: 1px solid black;
@@ -5,11 +10,6 @@ section[class*="section-"] {
 }
 
 /* CLASS */
-
-div[id*="lightbox-dialog-"] {
-  max-width: fit-content;
-  margin: 40px auto;
-}
 
 .intro-section h1 {
   margin-bottom: 10px;
@@ -79,7 +79,7 @@ div[id*="lightbox-dialog-"] {
   }
 }
 
-@media all and (max-width: 1440px) {
+@media all and (max-width: 1439px) {
   section[class*="section-"] {
     padding: 20px 5px;
   }

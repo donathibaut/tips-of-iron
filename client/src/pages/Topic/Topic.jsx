@@ -62,7 +62,7 @@ export default function Topic() {
                     aria-hidden="true"
                   >
                     <div
-                      className="modal-dialog"
+                      className="modal-dialog modal-dialog-centered"
                       id={`lightbox-dialog-${section.id_section}`}
                       role="document"
                     >
