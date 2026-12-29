@@ -29,7 +29,7 @@ export default function addSectionFromTopic(
         image_path: object.image_path,
         text: object.text,
         // Dynamic Update of list_nb
-        list_nb: index + 1,
+        list_nb: object.list_nb,
       };
     });
     setSections(addSections);
