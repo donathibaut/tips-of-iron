@@ -37,12 +37,61 @@ export default function Topic() {
               <h2>{section.title}</h2>
 
               {section.image_path && section.image_path !== "" && (
-                <img
-                  className="topic-img"
-                  src={section.image_path}
-                  alt={`Illustration: ${section.title}`}
-                  referrerPolicy="no-referrer"
-                />
+                <>
+                  <button
+                    type="button"
+                    className="btn btn-primary lightboxBtn"
+                    data-bs-toggle="modal"
+                    data-bs-target={`#lightbox-${section.id_section}`}
+                  >
+                    <img
+                      className="topic-img"
+                      src={section.image_path}
+                      alt={`Illustration: ${section.title}`}
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
+
+                  {/* img lightbox */}
+                  <div
+                    className="modal fade lightbox"
+                    id={`lightbox-${section.id_section}`}
+                    tabIndex="-1"
+                    role="dialog"
+                    aria-labelledby="lightbox-label"
+                    aria-hidden="true"
+                  >
+                    <div
+                      className="modal-dialog"
+                      id={`lightbox-dialog-${section.id_section}`}
+                      role="document"
+                    >
+                      <div className="modal-content">
+                        <div className="modal-header" hidden>
+                          <h5 className="modal-title" id="lightbox-label">
+                            {`Lightbox: ${section.title}`}
+                          </h5>
+                        </div>
+                        <button
+                          type="button"
+                          className="close lightbox-closeBtn"
+                          data-bs-dismiss="modal"
+                          aria-label="Close"
+                        >
+                          <span aria-hidden="true">
+                            <i className="bi bi-x-lg lightbox-close-icon"></i>
+                          </span>
+                        </button>
+                        <img
+                          className="topic-img--modal"
+                          src={section.image_path}
+                          alt={`Illustration: ${section.title}`}
+                          referrerPolicy="no-referrer"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </>
               )}
 
               <p className="topic-txt">{section.text}</p>

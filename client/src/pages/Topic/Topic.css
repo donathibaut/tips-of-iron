@@ -6,8 +6,35 @@ section[class*="section-"] {
 
 /* CLASS */
 
+div[id*="lightbox-dialog-"] {
+  max-width: fit-content;
+  margin: 40px auto;
+}
+
 .intro-section h1 {
   margin-bottom: 10px;
+}
+
+.lightboxBtn {
+  width: fit-content;
+  align-self: center;
+  border: 0;
+}
+
+.lightboxBtn:hover,
+.lightboxBtn:focus {
+  border: 0;
+}
+
+.lightbox-closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0 5px;
+}
+
+.lightbox-close-icon {
+  text-shadow: 0 0 10px black;
 }
 
 .topic-theme {
@@ -39,6 +66,10 @@ section[class*="section-"] {
   min-height: 50px;
 
   max-width: 200px;
+}
+
+.topic-img--modal {
+  max-width: 100%;
 }
 
 /* RESPONSIVE */
