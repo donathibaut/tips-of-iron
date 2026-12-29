@@ -70,9 +70,10 @@ export default function TopicEditor() {
 
   // Avoid keeping Update Topic sections when switching to Create Topic
   useEffect(() => {
-    // If no "title" in URL -> Clear the "sections" array
+    // If no "title" in URL -> Clear the "sections" array + Category selection
     if (!title) {
       setSections([]);
+      setSelectCategory(null);
     }
   }, [title]);
 
