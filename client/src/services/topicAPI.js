@@ -49,7 +49,7 @@ export const fetchTopicByQuery = async (query) => {
  * @description Read topic
  */
 export const fetchTopic = async (title) => {
-  const res = await fetch(`${apiURL}/topic/${title}`);
+  const res = await fetch(`${apiURL}/topic/${encodeURIComponent(title)}`);
   return await res.json();
 };
 

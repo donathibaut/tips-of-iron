@@ -36,10 +36,10 @@ export function ListCategories({ array, loading }) {
 /**
  * @function SelectCategories
  * @param {Object} props
- * @param {Array} props.array
+ * @param {Array} props.array - categories array
  * @param {Boolean} props.loading - is loading ?
  * @returns {JSX.Element}
- * @description List Categories for <option> markups
+ * @description List Categories for <option>
  */
 export function SelectCategories({ array, loading }) {
   return loading ? (

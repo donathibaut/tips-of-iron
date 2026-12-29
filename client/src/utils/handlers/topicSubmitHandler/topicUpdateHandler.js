@@ -72,7 +72,7 @@ export default async function topicUpdateHandler(
         REFRESH page
         redirection -> DESTROY useState 
     */
-    window.location.href = `/topic/${allData.title}`;
+    window.location.href = `/topic/${encodeURIComponent(allData.title)}`;
   } catch (e) {
     console.log("Form Submission Error:", e);
     setError(e.message);
