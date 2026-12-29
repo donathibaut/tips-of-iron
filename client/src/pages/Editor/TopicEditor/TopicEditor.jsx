@@ -131,20 +131,19 @@ export default function TopicEditor() {
 
                 <div className="category-container">
                   <label htmlFor="category">Category:</label>
-
                   <select
+                    key={topic?.id_category ?? "Select a category"}
                     name="category"
                     id="category"
                     required
                     autoComplete="off"
                     defaultValue={
-                      topic?.id_category
+                      topic && topic?.id_category
                         ? findCategory(topic.id_category, categories)
                         : ""
                     }
                   >
                     <option value="">--Choose a category--</option>
-
                     {/* Dynamic options */}
                     <SelectCategories
                       array={categories}
