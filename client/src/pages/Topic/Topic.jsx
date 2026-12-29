@@ -41,6 +41,7 @@ export default function Topic() {
                   className="topic-img"
                   src={section.image_path}
                   alt={`Illustration: ${section.title}`}
+                  referrerPolicy="no-referrer"
                 />
               )}
 
