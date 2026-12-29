@@ -12,5 +12,6 @@
  */
 export default function findCategory(id, categories) {
   const find = categories.find((key) => key?.id_category === id);
-  return find ? find.name : "DATA ERROR";
+  console.log(find);
+  return find ? find.name : "";
 }

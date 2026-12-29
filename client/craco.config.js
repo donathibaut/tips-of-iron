@@ -7,20 +7,18 @@ module.exports = {
           minimizer.forEach((plugin) => {
             if (plugin.constructor.name === "TerserPlugin") {
               plugin.options.extractComments = false;
-              plugin.options.minimizer = {
-                ...plugin.options.minimizer,
-                options: {
-                  ...(plugin.options.minimizer?.options || {}),
-                  compress: {
-                    ...(plugin.options.minimizer?.options?.compress || {}),
-                    pure_funcs: ["console.log"],
-                  },
-                  format: {
-                    ...(plugin.options.minimizer?.options?.format || {}),
-                    comments: false,
-                  },
-                },
-              };
+              const opts = plugin.options.minimizer?.options;
+              if (opts) {
+                delete opts.output;
+                opts.compress = {
+                  ...(opts.compress || {}),
+                  pure_funcs: ["console.log"],
+                };
+                opts.format = {
+                  ...(opts.format || {}),
+                  comments: false,
+                };
+              }
             }
           });
         }

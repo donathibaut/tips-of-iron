@@ -24,6 +24,7 @@ export default function sectionOnChangeHandler(
   setSections(
     sections.map((element) => {
       if (element.fieldID === fieldID) {
+        // example: [inputName]: -> titre: / inputName: -> inputName:
         return { ...element, [inputName]: inputValue };
       }
       return element;

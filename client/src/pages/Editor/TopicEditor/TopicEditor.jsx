@@ -14,6 +14,7 @@ import sectionAddHandler from "../../../utils/handlers/sectionSubmitHandler/sect
 import topicCreateHandler from "../../../utils/handlers/topicSubmitHandler/topicCreateHandler";
 import sectionOnChangeHandler from "../../../utils/handlers/sectionSubmitHandler/sectionOnChangeHandler";
 import topicUpdateHandler from "../../../utils/handlers/topicSubmitHandler/topicUpdateHandler";
+import selectCategoryHandler from "../../../utils/handlers/categoryHandler/selectCategoryHandler";
 
 import { SelectCategories } from "../../../components/Categories/ListCategories";
 import FieldsetSection from "../../../components/Sections/FieldsetSection";
@@ -37,19 +38,11 @@ export default function TopicEditor() {
   // SECTIONS
   const [sections, setSections] = useState([]);
 
-  // user input for onChange attr
-  const [userInput, setUserInput] = useState("");
-  console.log(userInput);
-
   // UPDATE: selected TOPIC
   let { topic, loading: topicLoading } = useTopic(title);
   console.log(topic);
   const topicID = topic?.id_topic;
   let topicSections = topic?.sections;
-  if (!title) {
-    topic = null;
-    topicSections = null;
-  }
 
   // UPDATE: generate sections
   useEffect(() => {
@@ -58,10 +51,29 @@ export default function TopicEditor() {
     }
   }, [topicSections]);
 
-  // Avoid update sections still in creation form
+  /** UPDATE: Find the current Topic Category
+   *  selectCategory -> user choice (form)
+   *  topicCategory -> "" || registered Topic Category
+   *  defaultCategory -> Form Category Setting
+   */
+  const [selectCategory, setSelectCategory] = useState(null);
+  let topicCategory = "";
+  if (topic?.id_category && categories.length > 0) {
+    topicCategory = findCategory(topic.id_category, categories);
+  }
+  let defaultCategory = undefined;
+  if (selectCategory !== null) {
+    defaultCategory = selectCategory;
+  } else {
+    defaultCategory = topicCategory;
+  }
+
+  // Avoid keeping Update Topic sections when switching to Create Topic
   useEffect(() => {
+    // If no "title" in URL -> Clear the "sections" array + Category selection
     if (!title) {
       setSections([]);
+      setSelectCategory(null);
     }
   }, [title]);
 
@@ -105,12 +117,9 @@ export default function TopicEditor() {
                   id="title"
                   name="title"
                   maxLength="100"
-                  required
                   autoComplete="off"
                   defaultValue={topic && topic.title ? topic.title : ""}
-                  onChange={(e) => {
-                    setUserInput(e.target.value);
-                  }}
+                  required
                 />
 
                 <label htmlFor="description">Global Description:</label>
@@ -123,25 +132,20 @@ export default function TopicEditor() {
                   defaultValue={
                     topic && topic.description ? topic.description : ""
                   }
-                  onChange={(e) => {
-                    setUserInput(e.target.value);
-                  }}
                   required
                 ></textarea>
 
                 <div className="category-container">
                   <label htmlFor="category">Category:</label>
                   <select
-                    key={topic?.id_category ?? "Select a category"}
                     name="category"
                     id="category"
                     required
                     autoComplete="off"
-                    defaultValue={
-                      topic && topic?.id_category
-                        ? findCategory(topic.id_category, categories)
-                        : ""
-                    }
+                    value={defaultCategory ?? ""}
+                    onChange={(event) => {
+                      selectCategoryHandler(event, setSelectCategory);
+                    }}
                   >
                     <option value="">--Choose a category--</option>
                     {/* Dynamic options */}
