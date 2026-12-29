@@ -60,7 +60,14 @@ export default function TopicEditor() {
 
   // UPDATE: Find the current Topic Category
   let isCategory = "";
-  if (topic && topic?.id_category) {
+  if (
+    topic &&
+    topic?.id_category &&
+    topicLoading !== undefined &&
+    topicLoading === false &&
+    categoriesLoading !== undefined &&
+    categoriesLoading === false
+  ) {
     isCategory = findCategory(topic.id_category, categories);
   }
 
