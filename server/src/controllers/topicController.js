@@ -65,10 +65,6 @@ const getTopicsByFK = async (req, res) => {
 
     const topic = await topicsFindByFK(Topic, fkCol, fk);
 
-    if (topic === null) {
-      return notFound(res, tableName);
-    }
-
     return successOk(res, tableName, topic);
   } catch (e) {
     return errorBlock(res, e, tableName);
