@@ -87,6 +87,7 @@ const topicFindOne = async (Topic, target) => {
     return await findOne(Topic, {
       where: { title: target.title },
       include: [{ model: Section }],
+      order: [[Section, "list_nb", "ASC"]],
     });
   } else {
     return null;

@@ -13,7 +13,7 @@ import { fetchCategories } from "../../services/categoryAPI";
  * @description Get Categories for REACT Components
  */
 export default function useCategories() {
-  const [categories, setCategories] = useState([null]);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
 
   /**

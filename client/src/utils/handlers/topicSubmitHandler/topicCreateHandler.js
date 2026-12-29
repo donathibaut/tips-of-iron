@@ -33,6 +33,19 @@ export default async function topicCreateHandler(
     return setError(errorMessage);
   }
 
+  if (sections) {
+    const positions = sections.map((section) => {
+      return Number(section.list_nb);
+    });
+    const setPositions = new Set(positions);
+    const isDouble = setPositions.size < sections.length;
+    if (isDouble) {
+      const errorMessage = "Position Issue...";
+      console.log(errorMessage);
+      return setError(errorMessage);
+    }
+  }
+
   const allData = {
     title: event.target.title.value,
     description: event.target.description.value,

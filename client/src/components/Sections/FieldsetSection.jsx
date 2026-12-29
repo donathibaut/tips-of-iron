@@ -56,10 +56,19 @@ export default function FieldsetSection({
         defaultValue={section.text}
       ></textarea>
 
-      {/* Purely visual */}
-      <p className="list-position" hidden>
-        {index + 1}
-      </p>
+      <label htmlFor={`section-position-${index}`}>Position</label>
+      <input
+        className="section-position"
+        type="number"
+        id={`section-position-${index}`}
+        name="section-position"
+        onChange={(event) => onChange("list_nb", event.target.value)}
+        autoComplete="off"
+        required
+        defaultValue={section.list_nb}
+        min="1"
+        max="10"
+      />
 
       <button
         className="btn cancel-section remove-btn"
