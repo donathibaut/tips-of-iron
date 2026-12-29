@@ -58,8 +58,15 @@ export default function TopicEditor() {
     }
   }, [topicSections]);
 
-  // Avoid update sections still in creation form
+  // UPDATE: Find the current Topic Category
+  let isCategory = "";
+  if (topic && topic?.id_category) {
+    isCategory = findCategory(topic.id_category, categories);
+  }
+
+  // Avoid keeping Update Topic sections when switching to Create Topic
   useEffect(() => {
+    // If no "title" in URL -> Clear the "sections" array
     if (!title) {
       setSections([]);
     }
@@ -137,11 +144,7 @@ export default function TopicEditor() {
                     id="category"
                     required
                     autoComplete="off"
-                    defaultValue={
-                      topic && topic?.id_category
-                        ? findCategory(topic.id_category, categories)
-                        : ""
-                    }
+                    defaultValue={isCategory}
                   >
                     <option value="">--Choose a category--</option>
                     {/* Dynamic options */}
